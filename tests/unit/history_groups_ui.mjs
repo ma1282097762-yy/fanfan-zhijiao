@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const code=await readFile(new URL('../../static/js/history-groups.js',import.meta.url),'utf8');
+const {groupMealHistory,weekEnd}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const item=(id,y,m,d,text)=>({id,type:'user',at:new Date(y,m-1,d,12).toISOString(),data:{text}});
+const entries=[item('a',2026,11,7,'今天吃啥'),item('b',2026,11,7,'换一道'),item('c',2026,10,1,'昨天吃什么'),item('d',2026,10,2,'吃面')];
+const archive=[{date:'2026-10-01',kind:'reported',name:'面条'}, {date:'2026-10-02',kind:'selected',name:'炖豆腐'}, {date:'2026-07-01',kind:'reported',name:'馄饨'}];
+const result=groupMealHistory(entries,archive,new Date(2026,10,8,12));
+assert.equal(result[0].kind,'day');assert.equal(result[0].days[0].entries.length,2);
+assert.equal(result[1].kind,'week');assert.equal(result[1].start,'2026-09-28');assert.equal(weekEnd(result[1].start),'2026-10-04');
+assert.equal(result[1].days.length,2);assert.equal(result[1].days[0].meals[0].kind,'selected');
+assert.equal(result[2].days[0].meals[0].name,'馄饨');
+const cutoff=new Date(2026,10,1).getTime();
+assert.equal(groupMealHistory(entries,archive,new Date(2026,10,8),cutoff).length,1);
+console.log('daily, weekly, archive and local cutoff checks passed');

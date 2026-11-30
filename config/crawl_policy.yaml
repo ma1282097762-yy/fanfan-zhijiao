@@ -1,0 +1,27 @@
+defaults:
+  enabled: true
+  tos_risk: low
+  proxy: false
+  robots_respect: true
+  rate_requests: 1
+  rate_seconds: 2
+  daily_cap: 1000
+  cache_ttl_s: 7200
+adapters:
+  web.trafilatura: {}
+  web.crawl4ai: {}
+  web.jina: {}
+  feed.rss: {cache_ttl_s: 1800}
+  feed.rsshub: {cache_ttl_s: 1800}
+  hn.firebase: {}
+  hn.algolia: {}
+  search.searxng: {}
+  search.jina: {}
+  # Official authenticated API; its host does not serve a usable robots.txt.
+  search.deepseek: {cache_ttl_s: 0, robots_respect: false}
+  recipe.github_catalog: {cache_ttl_s: 3600}
+  recipe.github_page: {cache_ttl_s: 86400}
+  social.x_api: {cache_ttl_s: 86400}
+  social.reddit_search: {}
+# Exact routes reviewed to require no login; no arbitrary RSSHub route forwarding.
+rsshub_routes: []

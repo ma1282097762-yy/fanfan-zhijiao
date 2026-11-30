@@ -1,0 +1,24 @@
+.mili-character { position:relative; display:block; width:100%; height:100%; transform-origin:50% 86%; animation:mili-breathe 4.8s ease-in-out infinite; }
+.mili-character-canvas { display:block; width:100%; height:100%; pointer-events:none; }
+.mili-character.is-greeting { animation:mili-greeting 1.35s ease-in-out; }
+.mili-character.is-nodding { animation:mili-nod 1.2s ease-in-out; }
+.mili-character.is-happy { animation:mili-happy 1.3s ease-in-out; }
+.mili-character.is-shy { animation:mili-shy 1.35s ease-in-out; }
+.mili-character.is-thinking { animation:mili-thinking 1.4s ease-in-out; }
+.mili-character.is-cheering { animation:mili-cheer 1.35s ease-in-out; }
+.mili-character.is-petted { animation:mili-petted .9s ease-in-out; }
+@keyframes mili-breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.008,1.012)} }
+@keyframes mili-greeting { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-3deg)} 60%{transform:rotate(3deg)} }
+@keyframes mili-nod { 0%,100%{transform:translateY(0) scale(1)} 35%,65%{transform:translateY(3px) scale(1.015,.97)} }
+@keyframes mili-happy { 0%,100%{transform:translateY(0) scale(1)} 35%{transform:translateY(-8px) scale(.98,1.03)} 60%{transform:translateY(0) scale(1.025,.975)} }
+@keyframes mili-shy { 0%,100%{transform:rotate(0)} 35%,70%{transform:rotate(-6deg) scale(.98,1)} }
+@keyframes mili-thinking { 0%,100%{transform:rotate(0)} 35%,70%{transform:rotate(6deg)} }
+@keyframes mili-cheer { 0%,100%{transform:translateY(0) rotate(0)} 30%{transform:translateY(-7px) rotate(-4deg)} 65%{transform:translateY(-3px) rotate(4deg)} }
+@keyframes mili-petted { 0%,100%{transform:scale(1) rotate(0)} 30%{transform:scale(1.025,.975) rotate(-3deg)} 65%{transform:scale(1.015,.99) rotate(2deg)} }
+@media (prefers-reduced-motion:reduce) { .mili-character {animation:none!important} }
+
+/* Fallback illustration remains playful if canvas is unavailable. */
+.pet-fallback.pet-wave { animation:mili-greeting 1.35s ease-in-out; transform-origin:50% 86%; }
+.pet-fallback.pet-happy { animation:mili-happy 1.3s ease-in-out; transform-origin:50% 86%; }
+.pet-fallback.pet-cheer { animation:mili-cheer 1.35s ease-in-out; transform-origin:50% 86%; }
+@media (prefers-reduced-motion:reduce) { .pet-fallback.pet-wave,.pet-fallback.pet-happy,.pet-fallback.pet-cheer { animation:none; } }

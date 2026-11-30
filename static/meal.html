@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="app-version" content="__APP_VERSION__"><meta name="theme-color" content="#f5f3ed">
+  <title>饭饭之交 · 每一餐，都好好吃</title>
+  <link rel="stylesheet" href="/static/meal.css?v=__APP_VERSION__">
+  <script type="module" src="/static/js/meal.js?v=__APP_VERSION__"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="饭饭之交 首页"><span class="brand-icon">饭</span><span>饭饭之交<small>FANFAN COMPANION</small></span></a><button id="settings-open" class="text-button">饮食设置 <span aria-hidden="true">↗</span></button></header>
+  <main>
+    <div class="eyebrow"><span class="dot"></span> 你的家庭吃饭搭子</div>
+    <h1>今天这顿，<br><em>我们一起想。</em></h1>
+    <p class="intro">告诉我你想吃什么、家里有什么，<br class="desktop">剩下的交给我。</p>
+    <section id="setup" class="setup panel" hidden aria-labelledby="setup-title">
+      <div class="section-kicker">FIRST THINGS FIRST</div><h2 id="setup-title">先认识一下你的餐桌</h2><p>只需要填写一次，以后可以随时修改。</p>
+      <form id="profile-form"><label for="people">家里通常几个人吃饭？</label><div class="people-row"><input id="people" type="number" min="1" max="30" value="2" required><span>人</span></div>
+      <label for="dislikes">有什么忌口？<span>没有可以不填</span></label><input id="dislikes" placeholder="例如：香菜、海鲜，用逗号分开" maxlength="500">
+      <button class="primary" type="submit">保存饮食习惯 <span>→</span></button></form>
+    </section>
+    <section id="chat" class="conversation" hidden aria-label="菜谱助手">
+      <div class="assistant-line"><span class="avatar">饭</span><div><span class="speaker">饭饭</span><div class="bubble">今天想吃点什么？家里有什么现成的食材，也可以一起告诉我。</div></div></div>
+      <div id="conversation-log" aria-live="polite"></div>
+      <form id="ask-form" class="ask-card"><label for="request">今天想吃什么？</label><textarea id="request" rows="3" placeholder="比如：想吃点清淡的，晚饭简单一点" maxlength="1000"></textarea><label for="available">家里有什么？<span>选填，不会记入长期偏好</span></label><input id="available" placeholder="比如：鸡蛋、西红柿、白菜" maxlength="1000"><div class="ask-bottom"><span>按当下餐次推荐一道菜</span><button type="submit" class="primary" id="generate">帮我想一道 <span>↗</span></button></div></form>
+      <p class="fine-print">只提供菜谱和清单，不代买、不下单。食材与过敏原请自行核对。</p>
+    </section>
+    <p id="status" role="status" class="status" aria-live="polite"></p>
+  </main>
+  <footer><span>饭饭之交</span><span>把日子过得有滋有味。 · v__APP_VERSION__</span><a href="/assistant">原有个人助理 ↗</a></footer>
+  <dialog id="settings"><div class="dialog-head"><div><div class="section-kicker">YOUR TABLE</div><h2>饮食设置</h2></div><button id="settings-close" class="close" aria-label="关闭">×</button></div><form id="settings-form"><label for="s-people">用餐人数</label><input id="s-people" type="number" min="1" max="30" required><label for="s-dislikes">忌口 <span>用逗号分开</span></label><input id="s-dislikes" maxlength="500"><label for="s-taste">口味</label><input id="s-taste" maxlength="100" required><button class="primary" type="submit">保存修改 <span>→</span></button></form><div class="privacy"><strong>关于你的数据</strong><p>当前版本使用浏览器会话区分用户。饮食设置和推荐记录保存在此服务端；清除饮食数据会删除本页面的设置与推荐记录。</p><button id="clear" class="danger" type="button">清空饮食数据</button></div></dialog>
+</body></html>

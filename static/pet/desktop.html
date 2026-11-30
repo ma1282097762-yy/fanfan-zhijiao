@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>米粒桌宠</title><link rel="stylesheet" href="/static/pet/pet-character.css"><link rel="stylesheet" href="/static/pet/desktop.css?v=4"></head>
+<body>
+  <script>if (new URLSearchParams(location.search).get('surface') === 'chat') document.body.dataset.surface = 'chat';</script>
+  <main>
+    <section id="chat" class="chat" hidden aria-label="和米粒聊天">
+      <header><div><strong>米粒在这里</strong><span class="chat-guide">想吃什么？说给米粒听～</span></div><button id="closeChat" type="button" aria-label="收起聊天">×</button></header>
+      <div id="messages" class="messages" role="log" aria-live="polite"><p class="assistant">嗨，我是米粒！今天这顿想吃什么？</p></div>
+      <div id="choices" class="choices"></div>
+      <div class="quick" aria-label="快捷提问"><button type="button" data-quick="今天吃啥">今天吃啥</button><button type="button" data-quick="来点快手菜">快手菜</button><button type="button" data-quick="昨天我吃了什么？">昨天吃过啥</button></div>
+      <form id="chatForm"><label class="sr-only" for="message">给米粒发消息</label><input id="message" autocomplete="off" placeholder="和米粒说说，想吃什么…"><button type="submit" id="send">发送</button></form>
+      <p id="chatStatus" role="status"></p>
+    </section>
+    <section id="pair" class="pair" hidden>
+      <strong>把米粒接回家</strong>
+      <p>在网页的“饮食设置 → 米粒小助手”获取连接码，再填到这里。</p>
+      <form id="pairForm"><label class="sr-only" for="code">六位连接码</label><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="六位连接码" required><button type="submit">连接</button></form>
+      <p id="pairStatus" role="status"></p>
+    </section>
+    <button type="button" id="pet" aria-label="和米粒聊天"><span id="model" aria-hidden="true"></span><img id="fallback" src="/static/pet/mili-cutout.png" alt="" hidden></button>
+    <p id="hint">点米粒聊聊天 · 拖动可移动</p>
+  </main>
+  <script type="module" src="/static/pet/desktop.js?v=10"></script>
+</body></html>
