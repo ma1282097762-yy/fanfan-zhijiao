@@ -1,5 +1,6 @@
 <p align="center"><img src="static/images/fanfan-mascot-yellow.png" width="112" alt="饭饭之交的米粒"></p>
 <h1 align="center">饭饭之交</h1>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 <p align="center">下班回家，用手头的食材决定今晚吃什么。</p>
 
 <p align="center"><a href="#晚饭推荐卡">看推荐示例</a> · <a href="#在本机运行">从源码运行</a> · <a href="#首次使用">配置账号与模型</a></p>
